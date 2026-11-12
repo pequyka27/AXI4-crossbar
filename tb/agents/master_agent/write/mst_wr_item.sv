@@ -1,0 +1,41 @@
+`ifndef MST_WR_ITEM_SV
+`define MST_WR_ITEM_SV
+
+class mst_wr_item extends uvm_sequence_item;
+    `uvm_object_utils(mst_wr_item)
+
+    //AW channel
+    rand logic [  M_ID_WIDTH-1:0] awid;
+    rand logic [  ADDR_WIDTH-1:0] awaddr;
+    rand logic [             7:0] awlen;
+    rand logic [             2:0] awsize;
+    rand logic [             1:0] awburst;
+    rand logic                    awlock;
+    rand logic [             3:0] awcache;
+    rand logic [             2:0] awprot;
+    rand logic [             3:0] awqos;
+    rand logic [AWUSER_WIDTH-1:0] awuser;
+    //W channel
+    rand logic [  DATA_WIDTH-1:0] wdata [];
+    rand logic [  STRB_WIDTH-1:0] wstrb [];
+    rand logic [ WUSER_WIDTH-1:0] wuser [];
+    //B channel
+    logic [ M_ID_WIDTH-1:0] bid;
+    logic [          2-1:0] bresp;
+    logic [BUSER_WIDTH-1:0] buser;
+
+    constraint c_burst_size {
+        awsize <=  $clog2(DATA_WIDTH/8);
+    }
+
+    constraint c_4k_boundary {
+        (awaddr[11:0] + ((awlen + 1) * (1 << awsize))) <= 13'h1000;
+    }
+
+    function new (string name = "mst_wr_item");
+        super.new(name);
+    endfunction
+
+endclass
+
+`endif

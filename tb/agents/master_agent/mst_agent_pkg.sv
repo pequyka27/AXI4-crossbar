@@ -1,0 +1,20 @@
+package mst_agent_pkg;
+    import uvm_pkg::*;
+    
+    import xbar_config_pkg::*;
+    `include "uvm_macros.svh"
+
+    // `include "read/mst_rd_item.sv"
+    // `include "read/mst_rd_seq.sv"
+    // `include "read/mst_rd_sqr.sv"
+    // `include "read/mst_rd_drv.sv"
+    // `include "read/mst_rd_mon.sv"
+
+    `include "write/mst_wr_item.sv"
+    `include "write/mst_wr_seq.sv"
+    `include "write/mst_wr_sqr.sv"
+    `include "write/mst_wr_drv.sv"
+    `include "write/mst_wr_mon.sv"
+    
+    // `include "mst_agent.sv"
+endpackage

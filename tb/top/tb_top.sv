@@ -3,7 +3,7 @@
 import uvm_pkg::*;
 `include "uvm_macros.svh"
 
-// import crossbar_test_pkg::*;
+// import xbar_test_pkg::*;
 
 module tb_top;
     parameter S_COUNT      = 4;

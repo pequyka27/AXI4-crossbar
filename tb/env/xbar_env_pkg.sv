@@ -1,0 +1,20 @@
+package xbar_env_pkg;
+    import uvm_pkg::*;
+
+    import xbar_config_pkg::*;
+    import mst_agent_pkg::*;
+    import slv_agent_pkg::*;
+
+    `include "uvm_macros.svh"
+
+    // `include "rd_predictor.sv"
+    // `include "wr_predictor.sv"
+
+    // `include "rd_comparator.sv"
+    // `include "wr_comparator.sv"
+
+    // `include "rd_scoreboard.sv"
+    // `include "wr_scoreboard.sv"
+
+    // `include "xbar_env.sv"
+endpackage
