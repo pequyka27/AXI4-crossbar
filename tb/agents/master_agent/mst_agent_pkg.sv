@@ -11,7 +11,9 @@ package mst_agent_pkg;
     // `include "read/mst_rd_mon.sv"
 
     `include "write/mst_wr_item.sv"
-    `include "write/mst_wr_seq.sv"
+
+    `include "write/seq/mst_wr_base_seq.sv"
+
     `include "write/mst_wr_sqr.sv"
     `include "write/mst_wr_drv.sv"
     `include "write/mst_wr_mon.sv"
