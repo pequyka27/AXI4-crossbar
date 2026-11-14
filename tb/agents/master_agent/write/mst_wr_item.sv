@@ -5,7 +5,7 @@ class mst_wr_item extends uvm_sequence_item;
     `uvm_object_utils(mst_wr_item)
 
     //AW channel
-    rand logic [  M_ID_WIDTH-1:0] awid;
+    rand logic [  S_ID_WIDTH-1:0] awid;
     rand logic [  ADDR_WIDTH-1:0] awaddr;
     rand logic [             7:0] awlen;
     rand logic [             2:0] awsize;
@@ -20,17 +20,23 @@ class mst_wr_item extends uvm_sequence_item;
     rand logic [  STRB_WIDTH-1:0] wstrb [];
     rand logic [ WUSER_WIDTH-1:0] wuser [];
     //B channel
-    logic [ M_ID_WIDTH-1:0] bid;
+    logic [ S_ID_WIDTH-1:0] bid;
     logic [          2-1:0] bresp;
     logic [BUSER_WIDTH-1:0] buser;
 
     constraint c_burst_size {
         awsize <=  $clog2(DATA_WIDTH/8);
     }
-
     constraint c_4k_boundary {
-        (awaddr[11:0] + ((awlen + 1) * (1 << awsize))) <= 13'h1000;
+        ({1'b0,awaddr[11:0]} + ((awlen + 1) * (1 << awsize))) <= 13'h1000;
     }
+    constraint c_payload_size {
+        wdata.size() == awlen + 1;
+        wstrb.size() == awlen + 1;
+        wuser.size() == awlen + 1;
+    }
+
+
 
     function new (string name = "mst_wr_item");
         super.new(name);

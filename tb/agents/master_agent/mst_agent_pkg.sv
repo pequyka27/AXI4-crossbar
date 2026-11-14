@@ -18,5 +18,5 @@ package mst_agent_pkg;
     `include "write/mst_wr_drv.sv"
     `include "write/mst_wr_mon.sv"
     
-    // `include "mst_agent.sv"
+    `include "mst_agent.sv"
 endpackage
