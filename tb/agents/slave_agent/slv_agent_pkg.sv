@@ -4,6 +4,8 @@ package slv_agent_pkg;
     import xbar_config_pkg::*;
     `include "uvm_macros.svh"
 
+    // `include "slv_mem.sv"
+
     // `include "read/slv_rd_drv.sv"
     // `include "read/slv_rd_mon.sv"
 
@@ -11,5 +13,5 @@ package slv_agent_pkg;
     `include "write/slv_wr_drv.sv"
     `include "write/slv_wr_mon.sv"
     
-    // `include "slv_agent.sv"
+    `include "slv_agent.sv"
 endpackage

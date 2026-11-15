@@ -1,5 +1,5 @@
-`ifndef SLV_WR_ITEM
-`define SLV_WR_ITEM
+`ifndef SLV_WR_ITEM_SV
+`define SLV_WR_ITEM_SV
 
 class slv_wr_item extends uvm_sequence_item;
     `uvm_object_utils(slv_wr_item)
