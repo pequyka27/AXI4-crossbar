@@ -10,19 +10,19 @@ class mst_wr_item extends uvm_sequence_item;
     rand logic [             7:0] awlen;
     rand logic [             2:0] awsize;
     rand logic [             1:0] awburst;
-    rand logic                    awlock;
     rand logic [             3:0] awcache;
     rand logic [             2:0] awprot;
     rand logic [             3:0] awqos;
     rand logic [AWUSER_WIDTH-1:0] awuser;
+    rand logic                    awlock;
     //W channel
     rand logic [  DATA_WIDTH-1:0] wdata [];
     rand logic [  STRB_WIDTH-1:0] wstrb [];
     rand logic [ WUSER_WIDTH-1:0] wuser [];
     //B channel
-    logic [ S_ID_WIDTH-1:0] bid;
-    logic [          2-1:0] bresp;
-    logic [BUSER_WIDTH-1:0] buser;
+    logic      [ S_ID_WIDTH-1:0] bid;
+    logic      [          2-1:0] bresp;
+    logic      [BUSER_WIDTH-1:0] buser;
 
     constraint c_burst_size {
         awsize <=  $clog2(DATA_WIDTH/8);

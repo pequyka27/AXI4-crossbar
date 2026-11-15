@@ -7,8 +7,9 @@ package slv_agent_pkg;
     // `include "read/slv_rd_drv.sv"
     // `include "read/slv_rd_mon.sv"
 
-    // `include "write/slv_wr_drv.sv"
-    // `include "wrir/slv_wr_mon.sv"
+    `include "write/slv_wr_item.sv"
+    `include "write/slv_wr_drv.sv"
+    `include "write/slv_wr_mon.sv"
     
     // `include "slv_agent.sv"
 endpackage
