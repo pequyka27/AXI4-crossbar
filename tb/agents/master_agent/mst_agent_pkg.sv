@@ -4,11 +4,11 @@ package mst_agent_pkg;
     import xbar_config_pkg::*;
     `include "uvm_macros.svh"
 
-    // `include "read/mst_rd_item.sv"
-    // `include "read/mst_rd_seq.sv"
-    // `include "read/mst_rd_sqr.sv"
-    // `include "read/mst_rd_drv.sv"
-    // `include "read/mst_rd_mon.sv"
+    `include "read/mst_rd_item.sv"
+    `include "read/seq/mst_rd_base_seq.sv"
+    `include "read/mst_rd_sqr.sv"
+    `include "read/mst_rd_drv.sv"
+    `include "read/mst_rd_mon.sv"
 
     `include "write/mst_wr_item.sv"
 
