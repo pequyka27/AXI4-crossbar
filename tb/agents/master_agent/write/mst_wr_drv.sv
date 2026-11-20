@@ -4,8 +4,8 @@
 class mst_wr_drv extends uvm_driver #(mst_wr_item);
     `uvm_component_utils(mst_wr_drv)
 
-    int agent_id;
-    virtual axi_if vif;
+    protected int agent_id;
+    protected virtual axi_if vif;
 
     
     function new (string name = "mst_wr_drv", uvm_component parent = null);

@@ -7,8 +7,8 @@ class mst_agent extends uvm_agent;
     uvm_analysis_port #(mst_rd_item) rd_out;
     uvm_analysis_port #(mst_wr_item) wr_out;
 
-    xbar_cfg cfg;
-    int agent_id;
+    protected xbar_cfg cfg;
+    protected int agent_id;
 
     mst_rd_sqr rd_sqr;
     mst_rd_drv rd_drv;
@@ -32,6 +32,7 @@ class mst_agent extends uvm_agent;
             `uvm_fatal("CFG", "agent_id not found")
         end
 
+        uvm_config_db#(xbar_cfg)::set(this, "*", "cfg", cfg);
         uvm_config_db#(int)::set(this, "*", "agent_id", agent_id);
 
         rd_out = new("rd_out", this);

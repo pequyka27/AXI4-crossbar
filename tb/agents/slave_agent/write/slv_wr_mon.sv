@@ -6,8 +6,8 @@ class slv_wr_mon extends uvm_monitor;
 
     uvm_analysis_port #(slv_wr_item) port;
 
-    int agent_id;
-    virtual axi_if vif;
+    protected int agent_id;
+    protected virtual axi_if vif;
 
     function new (string name = "slv_wr_mon", uvm_component parent = null);
         super.new(name, parent);

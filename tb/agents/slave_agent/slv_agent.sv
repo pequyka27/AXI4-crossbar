@@ -4,8 +4,8 @@
 class slv_agent extends uvm_agent;
     `uvm_component_utils(slv_agent)
 
-    int agent_id;
-    xbar_cfg cfg;
+    protected int agent_id;
+    protected xbar_cfg cfg;
 
     uvm_analysis_port #(slv_rd_item) rd_out;
     uvm_analysis_port #(slv_wr_item) wr_out;

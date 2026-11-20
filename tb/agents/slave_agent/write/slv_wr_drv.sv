@@ -4,8 +4,8 @@
 class slv_wr_drv extends uvm_driver #(slv_wr_item);
     `uvm_component_utils(slv_wr_drv)
 
-    int agent_id;
-    virtual axi_if vif;
+    protected int agent_id;
+    protected virtual axi_if vif;
 
     function new (string name = "slv_wr_drv", uvm_component parent = null);
         super.new(name, parent);
