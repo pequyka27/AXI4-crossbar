@@ -1,14 +1,22 @@
-// # AXI4 Crossbar Verification Filelist
-// # RTL Source Files
-// +incdir+../rtl
-// ../rtl/axi_crossbar_addr.v
-// ../rtl/axi_crossbar_rd.v
-// ../rtl/axi_crossbar_wr.v
-// ../rtl/axi_crossbar.v
+-i ../rtl
+-i ../tb/if
+-i ../tb/config
+-i ../tb/agents/master_agent
+-i ../tb/agents/slave_agent
+-i ../tb/env
+-i ../tb/seq
+-i ../tb/tests
 
-// # UVM TB Packages & Common Interfaces
-// +incdir+../tb/if
-// ../tb/if/axi_if.sv
+../rtl/axi_crossbar_addr.v
+../rtl/axi_crossbar_rd.v
+../rtl/axi_crossbar_wr.v
+../rtl/axi_crossbar.v
 
-# Testbench Top (compile with UVM enabled)
+../tb/config/xbar_config_pkg.sv
+../tb/if/axi_if.sv
+../tb/agents/master_agent/mst_agent_pkg.sv
+../tb/agents/slave_agent/slv_agent_pkg.sv
+../tb/env/xbar_env_pkg.sv
+../tb/seq/xbar_seq_pkg.sv
+../tb/tests/xbar_test_pkg.sv
 ../tb/top/tb_top.sv

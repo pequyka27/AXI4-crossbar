@@ -1,0 +1,11 @@
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/AMD/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe tb_top -debug typical -s top_sim -L uvm 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+ERROR: [VRFC 10-2063] Module <axi_if> not found while processing module instance <aif> [D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/top/tb_top.sv:24]
+ERROR: [VRFC 10-2063] Module <axi_crossbar> not found while processing module instance <dut> [D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/top/tb_top.sv:42]
+ERROR: [VRFC 10-2984] 'axi_if' is not an interface [D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/top/tb_top.sv:166]
+ERROR: [XSIM 43-3322] Static elaboration of top level Verilog design unit(s) in library work failed.
