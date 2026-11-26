@@ -7,6 +7,8 @@ package xbar_env_pkg;
 
     `include "uvm_macros.svh"
 
+    `include "xbar_vsqr.sv"
+
     // `include "rd_predictor.sv"
     // `include "wr_predictor.sv"
 
