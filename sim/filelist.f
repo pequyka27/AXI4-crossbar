@@ -7,6 +7,10 @@
 -i ../tb/seq
 -i ../tb/tests
 
+../rtl/priority_encoder.v
+../rtl/arbiter.v
+../rtl/axi_register_rd.v
+../rtl/axi_register_wr.v
 ../rtl/axi_crossbar_addr.v
 ../rtl/axi_crossbar_rd.v
 ../rtl/axi_crossbar_wr.v

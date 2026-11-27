@@ -1,4 +1,25 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/priority_encoder.v" into library work
+INFO: [VRFC 10-311] analyzing module priority_encoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/arbiter.v" into library work
+INFO: [VRFC 10-311] analyzing module arbiter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/axi_register_rd.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_register_rd
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/axi_register_wr.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_register_wr
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/axi_crossbar_addr.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_crossbar_addr
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/axi_crossbar_rd.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_crossbar_rd
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/axi_crossbar_wr.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_crossbar_wr
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/rtl/axi_crossbar.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_crossbar
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/config/xbar_config_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/if/axi_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/agents/master_agent/mst_agent_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/agents/slave_agent/slv_agent_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/env/xbar_env_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/seq/xbar_seq_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/tests/xbar_test_pkg.sv" into library work
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/top/tb_top.sv" into library work
-ERROR: [VRFC 10-2989] 'xbar_test_pkg' is not declared [D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/top/tb_top.sv:6]
 INFO: [VRFC 10-311] analyzing module tb_top
-ERROR: [VRFC 10-8530] module 'tb_top' is ignored due to previous errors [D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/tb/top/tb_top.sv:8]

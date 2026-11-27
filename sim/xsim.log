@@ -1,0 +1,294 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Nov 27 11:35:04 2026
+# Process ID         : 1932
+# Current directory  : D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/sim
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/top_sim/xsim_script.tcl}
+# Log file           : D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/sim/xsim.log
+# Journal file       : D:/project/VLSI/Projects/phases/phase4-axi4-crossbar/crossbar-uvm-verification/sim\xsim.jou
+# Running On         : Pequyka
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12450HX
+# CPU Frequency      : 2688 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 21168 MB
+# Swap memory        : 9663 MB
+# Total Virtual      : 30832 MB
+# Available Virtual  : 13208 MB
+#-----------------------------------------------------------
+source xsim.dir/top_sim/xsim_script.tcl
+# xsim {top_sim} -testplusarg UVM_TESTNAME=base_test -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO E:ÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_wr_inst.s_ifaces[0].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_wr_inst.s_ifaces[1].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_wr_inst.s_ifaces[2].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_wr_inst.s_ifaces[3].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_rd_inst.s_ifaces[0].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_rd_inst.s_ifaces[1].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_rd_inst.s_ifaces[2].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+Addressing configuration for axi_crossbar_addr instance tb_top.dut.axi_crossbar_rd_inst.s_ifaces[3].addr_inst
+ 0 ( 0): 00000000 / 24 -- 00000000-00ffffff
+ 1 ( 0): 01000000 / 24 -- 01000000-01ffffff
+ 2 ( 0): 02000000 / 24 -- 02000000-02ffffff
+ 3 ( 0): 03000000 / 24 -- 03000000-03ffffff
+UVM_INFO E:ÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test base_test...
+ERROR: Could not open vcd file dump.vcd. A VCD file by name dump.vcd has already been opened. Only one VCD file is allowed to be open.
+UVM_INFO E:ÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               base_test               -     @342 
+  env                      xbar_env                -     @360 
+    mst_0                  mst_agent               -     @378 
+      rd_drv               mst_rd_drv              -     @643 
+        rsp_port           uvm_analysis_port       -     @662 
+        seq_item_port      uvm_seq_item_pull_port  -     @652 
+      rd_mon               mst_rd_mon              -     @625 
+        port               uvm_analysis_port       -     @977 
+      rd_out               uvm_analysis_port       -     @605 
+      rd_sqr               uvm_sequencer           -     @672 
+        rsp_export         uvm_analysis_export     -     @681 
+        seq_item_export    uvm_seq_item_pull_imp   -     @799 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+      wr_drv               mst_wr_drv              -     @809 
+        rsp_port           uvm_analysis_port       -     @828 
+        seq_item_port      uvm_seq_item_pull_port  -     @818 
+      wr_mon               mst_wr_mon              -     @634 
+        port               uvm_analysis_port       -     @996 
+      wr_out               uvm_analysis_port       -     @615 
+      wr_sqr               uvm_sequencer           -     @838 
+        rsp_export         uvm_analysis_export     -     @847 
+        seq_item_export    uvm_seq_item_pull_imp   -     @965 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    mst_1                  mst_agent               -     @391 
+      rd_drv               mst_rd_drv              -     @1058
+        rsp_port           uvm_analysis_port       -     @1077
+        seq_item_port      uvm_seq_item_pull_port  -     @1067
+      rd_mon               mst_rd_mon              -     @1040
+        port               uvm_analysis_port       -     @1392
+      rd_out               uvm_analysis_port       -     @1020
+      rd_sqr               uvm_sequencer           -     @1087
+        rsp_export         uvm_analysis_export     -     @1096
+        seq_item_export    uvm_seq_item_pull_imp   -     @1214
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+      wr_drv               mst_wr_drv              -     @1224
+        rsp_port           uvm_analysis_port       -     @1243
+        seq_item_port      uvm_seq_item_pull_port  -     @1233
+      wr_mon               mst_wr_mon              -     @1049
+        port               uvm_analysis_port       -     @1411
+      wr_out               uvm_analysis_port       -     @1030
+      wr_sqr               uvm_sequencer           -     @1253
+        rsp_export         uvm_analysis_export     -     @1262
+        seq_item_export    uvm_seq_item_pull_imp   -     @1380
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    mst_2                  mst_agent               -     @401 
+      rd_drv               mst_rd_drv              -     @1473
+        rsp_port           uvm_analysis_port       -     @1492
+        seq_item_port      uvm_seq_item_pull_port  -     @1482
+      rd_mon               mst_rd_mon              -     @1455
+        port               uvm_analysis_port       -     @1807
+      rd_out               uvm_analysis_port       -     @1435
+      rd_sqr               uvm_sequencer           -     @1502
+        rsp_export         uvm_analysis_export     -     @1511
+        seq_item_export    uvm_seq_item_pull_imp   -     @1629
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+      wr_drv               mst_wr_drv              -     @1639
+        rsp_port           uvm_analysis_port       -     @1658
+        seq_item_port      uvm_seq_item_pull_port  -     @1648
+      wr_mon               mst_wr_mon              -     @1464
+        port               uvm_analysis_port       -     @1826
+      wr_out               uvm_analysis_port       -     @1445
+      wr_sqr               uvm_sequencer           -     @1668
+        rsp_export         uvm_analysis_export     -     @1677
+        seq_item_export    uvm_seq_item_pull_imp   -     @1795
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    mst_3                  mst_agent               -     @411 
+      rd_drv               mst_rd_drv              -     @1888
+        rsp_port           uvm_analysis_port       -     @1907
+        seq_item_port      uvm_seq_item_pull_port  -     @1897
+      rd_mon               mst_rd_mon              -     @1870
+        port               uvm_analysis_port       -     @2222
+      rd_out               uvm_analysis_port       -     @1850
+      rd_sqr               uvm_sequencer           -     @1917
+        rsp_export         uvm_analysis_export     -     @1926
+        seq_item_export    uvm_seq_item_pull_imp   -     @2044
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+      wr_drv               mst_wr_drv              -     @2054
+        rsp_port           uvm_analysis_port       -     @2073
+        seq_item_port      uvm_seq_item_pull_port  -     @2063
+      wr_mon               mst_wr_mon              -     @1879
+        port               uvm_analysis_port       -     @2241
+      wr_out               uvm_analysis_port       -     @1860
+      wr_sqr               uvm_sequencer           -     @2083
+        rsp_export         uvm_analysis_export     -     @2092
+        seq_item_export    uvm_seq_item_pull_imp   -     @2210
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    slv_0                  slv_agent               -     @421 
+      rd_drv               slv_rd_drv              -     @2301
+        rsp_port           uvm_analysis_port       -     @2320
+        seq_item_port      uvm_seq_item_pull_port  -     @2310
+      rd_mon               slv_rd_mon              -     @2283
+        port               uvm_analysis_port       -     @2361
+      rd_out               uvm_analysis_port       -     @2263
+      wr_drv               slv_wr_drv              -     @2330
+        rsp_port           uvm_analysis_port       -     @2349
+        seq_item_port      uvm_seq_item_pull_port  -     @2339
+      wr_mon               slv_wr_mon              -     @2292
+        port               uvm_analysis_port       -     @2375
+      wr_out               uvm_analysis_port       -     @2273
+    slv_1                  slv_agent               -     @431 
+      rd_drv               slv_rd_drv              -     @2430
+        rsp_port           uvm_analysis_port       -     @2449
+        seq_item_port      uvm_seq_item_pull_port  -     @2439
+      rd_mon               slv_rd_mon              -     @2412
+        port               uvm_analysis_port       -     @2490
+      rd_out               uvm_analysis_port       -     @2392
+      wr_drv               slv_wr_drv              -     @2459
+        rsp_port           uvm_analysis_port       -     @2478
+        seq_item_port      uvm_seq_item_pull_port  -     @2468
+      wr_mon               slv_wr_mon              -     @2421
+        port               uvm_analysis_port       -     @2504
+      wr_out               uvm_analysis_port       -     @2402
+    slv_2                  slv_agent               -     @441 
+      rd_drv               slv_rd_drv              -     @2559
+        rsp_port           uvm_analysis_port       -     @2578
+        seq_item_port      uvm_seq_item_pull_port  -     @2568
+      rd_mon               slv_rd_mon              -     @2541
+        port               uvm_analysis_port       -     @2619
+      rd_out               uvm_analysis_port       -     @2521
+      wr_drv               slv_wr_drv              -     @2588
+        rsp_port           uvm_analysis_port       -     @2607
+        seq_item_port      uvm_seq_item_pull_port  -     @2597
+      wr_mon               slv_wr_mon              -     @2550
+        port               uvm_analysis_port       -     @2633
+      wr_out               uvm_analysis_port       -     @2531
+    slv_3                  slv_agent               -     @451 
+      rd_drv               slv_rd_drv              -     @2688
+        rsp_port           uvm_analysis_port       -     @2707
+        seq_item_port      uvm_seq_item_pull_port  -     @2697
+      rd_mon               slv_rd_mon              -     @2670
+        port               uvm_analysis_port       -     @2748
+      rd_out               uvm_analysis_port       -     @2650
+      wr_drv               slv_wr_drv              -     @2717
+        rsp_port           uvm_analysis_port       -     @2736
+        seq_item_port      uvm_seq_item_pull_port  -     @2726
+      wr_mon               slv_wr_mon              -     @2679
+        port               uvm_analysis_port       -     @2762
+      wr_out               uvm_analysis_port       -     @2660
+    vsqr                   xbar_vsqr               -     @461 
+      rsp_export           uvm_analysis_export     -     @470 
+      seq_item_export      uvm_seq_item_pull_imp   -     @588 
+      arbitration_queue    array                   0     -    
+      lock_queue           array                   0     -    
+      num_last_reqs        integral                32    'd1  
+      num_last_rsps        integral                32    'd1  
+--------------------------------------------------------------
+
+UVM_INFO E:ÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO ../tb/tests/base_test.sv(51) @ 0: uvm_test_top [base_test] Starting base_test...
+UVM_WARNING @ 0: uvm_test_top.env.mst_3.wr_sqr@@wr_seq_3 [uvm_sequence_base] Body definition undefined
+UVM_WARNING @ 0: uvm_test_top.env.mst_2.wr_sqr@@wr_seq_2 [uvm_sequence_base] Body definition undefined
+UVM_WARNING @ 0: uvm_test_top.env.mst_1.wr_sqr@@wr_seq_1 [uvm_sequence_base] Body definition undefined
+UVM_WARNING @ 0: uvm_test_top.env.mst_0.wr_sqr@@wr_seq_0 [uvm_sequence_base] Body definition undefined
+UVM_FATAL ../tb/tests/base_test.sv(60) @ 1000000000: uvm_test_top [TIMEOUT] Item transfer did not finish
+UVM_INFO E:ÿÿÿ‚6.1Vivadodata/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 1000000000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+Quit count :     0 of    10
+** Report counts by severity
+UVM_INFO :    6
+UVM_WARNING :    4
+UVM_ERROR :    0
+UVM_FATAL :    1
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[TIMEOUT]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[base_test]     1
+[uvm_sequence_base]     4
+
+$finish called at time : 1 ms : File "E:\AMD\2026.1\Vivado\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18538
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 11:35:18 2026...
