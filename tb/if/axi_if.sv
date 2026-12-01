@@ -1,3 +1,6 @@
+`ifndef AXI_IF_SV
+`define AXI_IF_SV
+
 interface axi_if #(
   parameter S_COUNT       = 4,
   parameter M_COUNT       = 4,
@@ -12,100 +15,104 @@ interface axi_if #(
   parameter ARUSER_WIDTH  = 1,
   parameter RUSER_WIDTH   = 1
 ) (input clk, rst);
-  //input
-  logic [  S_COUNT*S_ID_WIDTH-1:0] s_axi_awid;
-  logic [  S_COUNT*ADDR_WIDTH-1:0] s_axi_awaddr;
-  logic [           S_COUNT*8-1:0] s_axi_awlen;
-  logic [           S_COUNT*3-1:0] s_axi_awsize;
-  logic [           S_COUNT*2-1:0] s_axi_awburst;
-  logic [             S_COUNT-1:0] s_axi_awlock;
-  logic [           S_COUNT*4-1:0] s_axi_awcache;
-  logic [           S_COUNT*3-1:0] s_axi_awprot;
-  logic [           S_COUNT*4-1:0] s_axi_awqos;
-  logic [S_COUNT*AWUSER_WIDTH-1:0] s_axi_awuser;
-  logic [             S_COUNT-1:0] s_axi_awvalid;
-  logic [  S_COUNT*DATA_WIDTH-1:0] s_axi_wdata;
-  logic [  S_COUNT*STRB_WIDTH-1:0] s_axi_wstrb;
-  logic [             S_COUNT-1:0] s_axi_wlast;
-  logic [ S_COUNT*WUSER_WIDTH-1:0] s_axi_wuser;
-  logic [             S_COUNT-1:0] s_axi_wvalid;
-  logic [             S_COUNT-1:0] s_axi_bready;
-  logic [  S_COUNT*S_ID_WIDTH-1:0] s_axi_arid;
-  logic [  S_COUNT*ADDR_WIDTH-1:0] s_axi_araddr;
-  logic [           S_COUNT*8-1:0] s_axi_arlen;
-  logic [           S_COUNT*3-1:0] s_axi_arsize;
-  logic [           S_COUNT*2-1:0] s_axi_arburst;
-  logic [             S_COUNT-1:0] s_axi_arlock;
-  logic [           S_COUNT*4-1:0] s_axi_arcache;
-  logic [           S_COUNT*3-1:0] s_axi_arprot;
-  logic [           S_COUNT*4-1:0] s_axi_arqos;
-  logic [S_COUNT*ARUSER_WIDTH-1:0] s_axi_aruser;
-  logic [             S_COUNT-1:0] s_axi_arvalid;
-  logic [             S_COUNT-1:0] s_axi_rready;
-  //output
-  logic [             S_COUNT-1:0] s_axi_wready;
-  logic [  S_COUNT*S_ID_WIDTH-1:0] s_axi_bid;
-  logic [           S_COUNT*2-1:0] s_axi_bresp;
-  logic [ S_COUNT*BUSER_WIDTH-1:0] s_axi_buser;
-  logic [             S_COUNT-1:0] s_axi_bvalid;
-  logic [             S_COUNT-1:0] s_axi_awready;
-  logic [             S_COUNT-1:0] s_axi_arready;
-  logic [  S_COUNT*S_ID_WIDTH-1:0] s_axi_rid;
-  logic [  S_COUNT*DATA_WIDTH-1:0] s_axi_rdata;
-  logic [           S_COUNT*2-1:0] s_axi_rresp;
-  logic [             S_COUNT-1:0] s_axi_rlast;
-  logic [ S_COUNT*RUSER_WIDTH-1:0] s_axi_ruser;
-  logic [             S_COUNT-1:0] s_axi_rvalid;
 
   /*
-    * AXI master interfaces
+    AXI slave interfaces
     */
   //input
-  logic [  M_COUNT*M_ID_WIDTH-1:0] m_axi_awid;
-  logic [  M_COUNT*ADDR_WIDTH-1:0] m_axi_awaddr;
-  logic [           M_COUNT*8-1:0] m_axi_awlen;
-  logic [           M_COUNT*3-1:0] m_axi_awsize;
-  logic [           M_COUNT*2-1:0] m_axi_awburst;
-  logic [             M_COUNT-1:0] m_axi_awlock;
-  logic [           M_COUNT*4-1:0] m_axi_awcache;
-  logic [           M_COUNT*3-1:0] m_axi_awprot;
-  logic [           M_COUNT*4-1:0] m_axi_awqos;
-  logic [           M_COUNT*4-1:0] m_axi_awregion;
-  logic [M_COUNT*AWUSER_WIDTH-1:0] m_axi_awuser;
-  logic [             M_COUNT-1:0] m_axi_awvalid;
-  logic [  M_COUNT*DATA_WIDTH-1:0] m_axi_wdata;
-  logic [  M_COUNT*STRB_WIDTH-1:0] m_axi_wstrb;
-  logic [             M_COUNT-1:0] m_axi_wlast;
-  logic [ M_COUNT*WUSER_WIDTH-1:0] m_axi_wuser;
-  logic [             M_COUNT-1:0] m_axi_wvalid;
-  logic [             M_COUNT-1:0] m_axi_bready;
-  logic [  M_COUNT*M_ID_WIDTH-1:0] m_axi_arid;
-  logic [  M_COUNT*ADDR_WIDTH-1:0] m_axi_araddr;
-  logic [           M_COUNT*8-1:0] m_axi_arlen;
-  logic [           M_COUNT*3-1:0] m_axi_arsize;
-  logic [           M_COUNT*2-1:0] m_axi_arburst;
-  logic [             M_COUNT-1:0] m_axi_arlock;
-  logic [           M_COUNT*4-1:0] m_axi_arcache;
-  logic [           M_COUNT*3-1:0] m_axi_arprot;
-  logic [           M_COUNT*4-1:0] m_axi_arqos;
-  logic [           M_COUNT*4-1:0] m_axi_arregion;
-  logic [M_COUNT*ARUSER_WIDTH-1:0] m_axi_aruser;
-  logic [             M_COUNT-1:0] m_axi_arvalid;
+  logic [  S_ID_WIDTH-1:0] s_axi_awid;
+  logic [  ADDR_WIDTH-1:0] s_axi_awaddr;
+  logic [             7:0] s_axi_awlen;
+  logic [             2:0] s_axi_awsize;
+  logic [             1:0] s_axi_awburst;
+  logic                    s_axi_awlock;
+  logic [             3:0] s_axi_awcache;
+  logic [             2:0] s_axi_awprot;
+  logic [             3:0] s_axi_awqos;
+  logic [AWUSER_WIDTH-1:0] s_axi_awuser;
+  logic                    s_axi_awvalid;
+  logic [  DATA_WIDTH-1:0] s_axi_wdata;
+  logic [  STRB_WIDTH-1:0] s_axi_wstrb;
+  logic                    s_axi_wlast;
+  logic [ WUSER_WIDTH-1:0] s_axi_wuser;
+  logic                    s_axi_wvalid;
+  logic                    s_axi_bready;
+  logic [  S_ID_WIDTH-1:0] s_axi_arid;
+  logic [  ADDR_WIDTH-1:0] s_axi_araddr;
+  logic [             7:0] s_axi_arlen;
+  logic [             2:0] s_axi_arsize;
+  logic [             1:0] s_axi_arburst;
+  logic                    s_axi_arlock;
+  logic [             3:0] s_axi_arcache;
+  logic [             2:0] s_axi_arprot;
+  logic [             3:0] s_axi_arqos;
+  logic [ARUSER_WIDTH-1:0] s_axi_aruser;
+  logic                    s_axi_arvalid;
+  logic                    s_axi_rready;
   //output
-  logic [             M_COUNT-1:0] m_axi_awready;
-  logic [             M_COUNT-1:0] m_axi_wready;
-  logic [  M_COUNT*M_ID_WIDTH-1:0] m_axi_bid;
-  logic [           M_COUNT*2-1:0] m_axi_bresp;
-  logic [ M_COUNT*BUSER_WIDTH-1:0] m_axi_buser;
-  logic [             M_COUNT-1:0] m_axi_bvalid;
-  logic [             M_COUNT-1:0] m_axi_arready;
-  logic [  M_COUNT*M_ID_WIDTH-1:0] m_axi_rid;
-  logic [  M_COUNT*DATA_WIDTH-1:0] m_axi_rdata;
-  logic [           M_COUNT*2-1:0] m_axi_rresp;
-  logic [             M_COUNT-1:0] m_axi_rlast;
-  logic [ M_COUNT*RUSER_WIDTH-1:0] m_axi_ruser;
-  logic [             M_COUNT-1:0] m_axi_rvalid;
-  logic [             M_COUNT-1:0] m_axi_rready;
+  logic                    s_axi_wready;
+  logic [  S_ID_WIDTH-1:0] s_axi_bid;
+  logic [             1:0] s_axi_bresp;
+  logic [ BUSER_WIDTH-1:0] s_axi_buser;
+  logic                    s_axi_bvalid;
+  logic                    s_axi_awready;
+  logic                    s_axi_arready;
+  logic [  S_ID_WIDTH-1:0] s_axi_rid;
+  logic [  DATA_WIDTH-1:0] s_axi_rdata;
+  logic [             1:0] s_axi_rresp;
+  logic                    s_axi_rlast;
+  logic [ RUSER_WIDTH-1:0] s_axi_ruser;
+  logic                    s_axi_rvalid;
+
+  /*
+    AXI master interfaces
+    */
+  //input
+  logic [  M_ID_WIDTH-1:0] m_axi_awid;
+  logic [  ADDR_WIDTH-1:0] m_axi_awaddr;
+  logic [             7:0] m_axi_awlen;
+  logic [             2:0] m_axi_awsize;
+  logic [             1:0] m_axi_awburst;
+  logic                    m_axi_awlock;
+  logic [             3:0] m_axi_awcache;
+  logic [             2:0] m_axi_awprot;
+  logic [             3:0] m_axi_awqos;
+  logic [             3:0] m_axi_awregion;
+  logic [AWUSER_WIDTH-1:0] m_axi_awuser;
+  logic                    m_axi_awvalid;
+  logic [  DATA_WIDTH-1:0] m_axi_wdata;
+  logic [  STRB_WIDTH-1:0] m_axi_wstrb;
+  logic                    m_axi_wlast;
+  logic [ WUSER_WIDTH-1:0] m_axi_wuser;
+  logic                    m_axi_wvalid;
+  logic                    m_axi_bready;
+  logic [  M_ID_WIDTH-1:0] m_axi_arid;
+  logic [  ADDR_WIDTH-1:0] m_axi_araddr;
+  logic [             7:0] m_axi_arlen;
+  logic [             2:0] m_axi_arsize;
+  logic [             1:0] m_axi_arburst;
+  logic                    m_axi_arlock;
+  logic [             3:0] m_axi_arcache;
+  logic [             2:0] m_axi_arprot;
+  logic [             3:0] m_axi_arqos;
+  logic [             3:0] m_axi_arregion;
+  logic [ARUSER_WIDTH-1:0] m_axi_aruser;
+  logic                    m_axi_arvalid;
+  //output
+  logic                    m_axi_awready;
+  logic                    m_axi_wready;
+  logic [  M_ID_WIDTH-1:0] m_axi_bid;
+  logic [             1:0] m_axi_bresp;
+  logic [ BUSER_WIDTH-1:0] m_axi_buser;
+  logic                    m_axi_bvalid;
+  logic                    m_axi_arready;
+  logic [  M_ID_WIDTH-1:0] m_axi_rid;
+  logic [  DATA_WIDTH-1:0] m_axi_rdata;
+  logic [             1:0] m_axi_rresp;
+  logic                    m_axi_rlast;
+  logic [ RUSER_WIDTH-1:0] m_axi_ruser;
+  logic                    m_axi_rvalid;
+  logic                    m_axi_rready;
   
 
   clocking mst_drv_cb @(posedge clk);
@@ -130,16 +137,16 @@ interface axi_if #(
             s_axi_awlen,
             s_axi_awsize,
             s_axi_awburst,
-            s_axi_awlock,
             s_axi_awcache,
             s_axi_awprot,
             s_axi_awqos,
             s_axi_awuser,
+            s_axi_awlock,
             s_axi_awvalid,
             s_axi_wdata,
             s_axi_wstrb,
-            s_axi_wlast,
             s_axi_wuser,
+            s_axi_wlast,
             s_axi_wvalid,
             s_axi_bready,
             s_axi_arid,
@@ -307,4 +314,6 @@ interface axi_if #(
   modport MONITOR (clocking slv_mon_cb, clocking mst_mon_cb, input rst);
 
 endinterface //axi_if
+
+`endif
 
