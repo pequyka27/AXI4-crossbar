@@ -1,0 +1,6 @@
+{
+    "verilog.linting.linter": "slang",
+    "verilog.linting.path": "C:\\slang",
+    "verilog.linting.slang.runAtFileLocation": false,
+    "verilog.linting.slang.arguments": "-f .vscode/slang.f"
+}
