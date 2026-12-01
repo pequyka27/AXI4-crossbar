@@ -1,3 +1,6 @@
+`ifndef XBAR_ENV_PKG_SV
+`define XBAR_ENV_PKG_SV
+
 package xbar_env_pkg;
     import uvm_pkg::*;
 
@@ -18,5 +21,7 @@ package xbar_env_pkg;
     // `include "rd_scoreboard.sv"
     // `include "wr_scoreboard.sv"
 
-    // `include "xbar_env.sv"
+    `include "xbar_env.sv"
 endpackage
+
+`endif

@@ -3,7 +3,7 @@
 
 class xbar_vsqr extends uvm_sequencer;
     `uvm_component_utils(xbar_vsqr)
-
+    
     mst_rd_sqr rd_sqr [S_COUNT];
     mst_wr_sqr wr_sqr [S_COUNT];
 

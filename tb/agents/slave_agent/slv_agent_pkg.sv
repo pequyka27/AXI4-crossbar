@@ -1,3 +1,6 @@
+`ifndef SLV_AGENT_PKG_SV
+`define SLV_AGENT_PKG_SV
+
 package slv_agent_pkg;
     import uvm_pkg::*;
     
@@ -16,3 +19,5 @@ package slv_agent_pkg;
     
     `include "slv_agent.sv"
 endpackage
+
+`endif

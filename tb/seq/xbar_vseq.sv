@@ -8,7 +8,7 @@ class xbar_vseq extends uvm_sequence;
     rand bit rd_en [S_COUNT];
     rand bit wr_en [S_COUNT];
 
-    // mst_rd_base_seq rd_seq [S_COUNT];
+    mst_rd_base_seq rd_seq [S_COUNT];
     mst_wr_base_seq wr_seq [S_COUNT];
 
     constraint c_default {
@@ -23,13 +23,13 @@ class xbar_vseq extends uvm_sequence;
 
     virtual task body ();
         for (int i = 0; i < S_COUNT; i++) begin
-            // if (rd_en[i]) begin
-            //     rd_seq[i] = mst_rd_base_seq::type_id::create($sformatf("rd_seq_%0d", i));
+            if (rd_en[i]) begin
+                rd_seq[i] = mst_rd_base_seq::type_id::create($sformatf("rd_seq_%0d", i));
                 
-            //     if (!rd_seq[i].randomize()) begin
-            //         `uvm_fatal("RAND", $sformatf("rd_seq[%0d] randomized failed", i));
-            //     end
-            // end
+                if (!rd_seq[i].randomize()) begin
+                    `uvm_fatal("RAND", $sformatf("rd_seq[%0d] randomized failed", i));
+                end
+            end
 
             if (wr_en[i]) begin
                 wr_seq[i] = mst_wr_base_seq::type_id::create($sformatf("wr_seq_%0d", i));
@@ -47,9 +47,9 @@ class xbar_vseq extends uvm_sequence;
 
                     fork
                         begin
-                            // if (rd_en[j]) begin
-                            //     rd_seq[j].start(p_sequencer.rd_sqr[j]);
-                            // end
+                            if (rd_en[j]) begin
+                                rd_seq[j].start(p_sequencer.rd_sqr[j]);
+                            end
                         end
                         begin
                             if (wr_en[j]) begin

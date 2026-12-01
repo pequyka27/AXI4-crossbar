@@ -128,8 +128,15 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
     endtask
 
     virtual function void randomize_item (mst_wr_item item);
-        int unsigned slv_idx;
-        slv_idx = (addr_mode == ADDR_TARGET_SLV) ? target_slv : $urandom_range(0, M_COUNT - 1);
+        int unsigned slv_idx = (addr_mode == ADDR_TARGET_SLV) ? target_slv : $urandom_range(0, M_COUNT - 1);
+        bit [ADDR_WIDTH-1:0] slv_lo = cfg.slv_base_addr[slv_idx];
+        bit [ADDR_WIDTH-1:0] slv_hi = cfg.slv_high_addr[slv_idx];
+        bit [ADDR_WIDTH-1:0] decerr_lo = '0;
+
+        foreach (cfg.slv_high_addr[i]) begin
+            if (cfg.slv_high_addr[i] >= decerr_lo)
+                decerr_lo = cfg.slv_high_addr[i] + 1'b1;
+        end
 
         if (!item.randomize() with {
             //id
@@ -141,12 +148,10 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
 
             //addr
             if (addr_mode == ADDR_TARGET_SLV || addr_mode == ADDR_RAND_SLV) {
-                awaddr >= cfg.slv_base_addr[slv_idx];
-                ({1'b0, awaddr} + ((awlen + 1) << awsize) - 1) <= {1'b0, cfg.slv_high_addr[slv_idx]};
+                awaddr >= slv_lo;
+                ({1'b0, awaddr} + ((awlen + 1) << awsize) - 1) <= {1'b0, slv_hi};
             } else if (addr_mode == ADDR_DECERR) {
-                foreach (cfg.slv_base_addr[i]) {
-                    !(awaddr inside {[cfg.slv_base_addr[i] : cfg.slv_high_addr[i]]});
-                }
+                awaddr >= decerr_lo;
             } else {
                 awaddr inside {[min_addr : max_addr]};
             }
@@ -169,11 +174,12 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
             } else if (burst_mode == BURST_WRAP) {
                 awburst == 2'b10;
             }
-            //strb
-            if (strb_mode == STRB_FULL) {
-                foreach (wstrb[i]) wstrb[i] == {STRB_WIDTH{1'b1}};
-            } else if (strb_mode == STRB_NONZERO) {
-                foreach (wstrb[i]) wstrb[i] != {STRB_WIDTH{1'b0}};
+            //strb (foreach outside if to avoid Vivado xelab bug)
+            foreach (wstrb[i]) {
+                if (strb_mode == STRB_FULL)
+                    wstrb[i] == {STRB_WIDTH{1'b1}};
+                else if (strb_mode == STRB_NONZERO)
+                    wstrb[i] != {STRB_WIDTH{1'b0}};
             }
             //skew&delay
             if (skew_mode == SKEW_ALIGNED) {

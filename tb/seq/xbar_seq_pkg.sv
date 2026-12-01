@@ -1,3 +1,6 @@
+`ifndef XBAR_SEQ_PKG_SV
+`define XBAR_SEQ_PKG_SV
+
 package xbar_seq_pkg;
     import uvm_pkg::*;
     import xbar_config_pkg::*;
@@ -9,3 +12,5 @@ package xbar_seq_pkg;
     `include "xbar_vseq.sv"
     
 endpackage
+
+`endif

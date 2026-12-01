@@ -1,3 +1,6 @@
+`ifndef MST_AGENT_PKG_SV
+`define MST_AGENT_PKG_SV
+
 package mst_agent_pkg;
     import uvm_pkg::*;
     
@@ -20,3 +23,5 @@ package mst_agent_pkg;
     
     `include "mst_agent.sv"
 endpackage
+
+`endif
