@@ -10,7 +10,7 @@ class slv_agent extends uvm_agent;
     uvm_analysis_port #(slv_rd_item) rd_out;
     uvm_analysis_port #(slv_wr_item) wr_out;
 
-    // slv_mem mem;
+    slv_mem mem;
     slv_rd_drv rd_drv;
     slv_rd_mon rd_mon;
     slv_wr_drv wr_drv;
@@ -30,6 +30,7 @@ class slv_agent extends uvm_agent;
             `uvm_fatal("CFG", "agent_id not found")
         end
 
+        uvm_config_db #(xbar_cfg)::set(this, "*", "cfg", cfg);
         uvm_config_db #(int)::set(this, "*", "agent_id", agent_id);
 
         rd_out = new("rd_out", this);
@@ -39,10 +40,12 @@ class slv_agent extends uvm_agent;
         wr_mon = slv_wr_mon::type_id::create("wr_mon", this);
 
         if (cfg.is_active_slv[agent_id] == UVM_ACTIVE) begin
-            rd_drv = slv_rd_drv::type_id::create("rd_drv", this);
-            wr_drv = slv_wr_drv::type_id::create("wr_drv", this);          
-        end
+            mem = slv_mem::type_id::create("mem");
+            uvm_config_db #(slv_mem)::set(this, "*", "mem", mem);  
 
+            rd_drv = slv_rd_drv::type_id::create("rd_drv", this);
+            wr_drv = slv_wr_drv::type_id::create("wr_drv", this);        
+        end
     endfunction
 
     virtual function void connect_phase (uvm_phase phase);
