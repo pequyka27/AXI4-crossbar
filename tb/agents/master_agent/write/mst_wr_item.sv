@@ -31,6 +31,12 @@ class mst_wr_item extends uvm_sequence_item;
     constraint c_burst_size {
         awsize <=  $clog2(DATA_WIDTH/8);
     }
+    constraint c_wrap {
+        if (awburst == BURST_WRAP) {
+            awlen inside {8'd1, 8'd3, 8'd7, 8'd15};
+            (awaddr & ((1<<awsize) -1)) == '0;
+        }
+    }
     constraint c_4k_boundary {
         ({1'b0,awaddr[11:0]} + ((awlen + 1) * (1 << awsize))) <= 13'h1000;
     }

@@ -10,7 +10,7 @@ class slv_mem extends uvm_object;
         super.new(name);
     endfunction
 
-    protected function bit [7:0] read (bit [ADDR_WIDTH-1:0] address);
+    protected function bit [7:0] read_byte (bit [ADDR_WIDTH-1:0] address);
         if (!memory.exists(address)) begin
             memory[address] = 8'($urandom());
         end
@@ -18,7 +18,7 @@ class slv_mem extends uvm_object;
         return memory[address];
     endfunction
 
-    protected function void write (bit [ADDR_WIDTH-1:0] address, bit [7:0] data);
+    protected function void write_byte (bit [ADDR_WIDTH-1:0] address, bit [7:0] data);
         memory[address] = data;
     endfunction
 
@@ -27,7 +27,7 @@ class slv_mem extends uvm_object;
         bit [DATA_WIDTH-1:0] rdata = '0;
 
         for (int i = 0; i < STRB_WIDTH; i++) begin
-            rdata[i*8 +: 8] = read(aligned_addr+i);
+            rdata[i*8 +: 8] = read_byte(aligned_addr+i);
         end
 
         return rdata;
@@ -38,7 +38,7 @@ class slv_mem extends uvm_object;
 
         for (int i = 0; i < STRB_WIDTH; i++) begin
             if (strb[i]) begin
-                write(aligned_addr+i, data[i*8 +: 8]);
+                write_byte(aligned_addr+i, data[i*8 +: 8]);
             end
         end
     endfunction

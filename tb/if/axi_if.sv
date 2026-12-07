@@ -213,9 +213,10 @@ interface axi_if #(
   clocking slv_drv_cb @(posedge clk);
     default input #1step output #0ns;
 
-      output  m_axi_awready,
-              m_axi_wready,
-              m_axi_bid,
+      inout m_axi_awready, 
+            m_axi_wready;
+
+      output  m_axi_bid,
               m_axi_bresp,
               m_axi_buser,
               m_axi_bvalid,

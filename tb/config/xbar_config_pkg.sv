@@ -25,7 +25,7 @@ package xbar_config_pkg;
     typedef enum {ID_POOL, ID_INCR, ID_RAND}                               id_mode_e;
     typedef enum {ADDR_RAND_SLV, ADDR_TARGET_SLV, ADDR_DECERR, ADDR_RANGE} addr_mode_e;
     typedef enum {SIZE_FULL, SIZE_NARROW, SIZE_RAND}                       size_mode_e;
-    typedef enum {BURST_INCR, BURST_FIXED, BURST_WRAP, BURST_RAND}         burst_mode_e;
+    typedef enum {BURST_FIXED, BURST_INCR, BURST_WRAP, BURST_RAND}         burst_mode_e;
     typedef enum {STRB_FULL, STRB_SPARSE, STRB_NONZERO}                    strb_mode_e;
     typedef enum {DATA_RAND, DATA_INCR, DATA_FIXED}                        data_mode_e;
     typedef enum {SKEW_ALIGNED, SKEW_AW_FIRST, SKEW_W_FIRST, SKEW_RAND}    skew_mode_e;

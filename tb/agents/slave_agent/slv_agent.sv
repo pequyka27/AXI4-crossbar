@@ -44,7 +44,7 @@ class slv_agent extends uvm_agent;
             uvm_config_db #(slv_mem)::set(this, "*", "mem", mem);  
 
             rd_drv = slv_rd_drv::type_id::create("rd_drv", this);
-            wr_drv = slv_wr_drv::type_id::create("wr_drv", this);        
+            wr_drv = slv_wr_drv::type_id::create("wr_drv", this);         
         end
     endfunction
 

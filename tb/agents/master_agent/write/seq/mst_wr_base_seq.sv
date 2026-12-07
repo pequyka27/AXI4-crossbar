@@ -72,8 +72,6 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
     endtask
 
     virtual task body();
-        super.body();
-
         send_cnt = 0;
         gen_done = 0;
 
@@ -145,7 +143,6 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
             } else if (id_mode == ID_INCR) {
                 awid == cur_id;
             }
-
             //addr
             if (addr_mode == ADDR_TARGET_SLV || addr_mode == ADDR_RAND_SLV) {
                 awaddr >= slv_lo;
@@ -181,25 +178,6 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
                 else if (strb_mode == STRB_NONZERO)
                     wstrb[i] != {STRB_WIDTH{1'b0}};
             }
-            //skew&delay
-            if (skew_mode == SKEW_ALIGNED) {
-                awdelay   inside {[min_delay : max_delay]};
-                wdelay[0] == awdelay;
-            } else if (skew_mode == SKEW_AW_FIRST) {
-                awdelay   inside {[min_delay : max_delay]};
-                wdelay[0] inside {[awdelay + 1 : awdelay + max_skew]};
-            } else if (skew_mode == SKEW_W_FIRST) {
-                wdelay[0] inside {[min_delay : max_delay]};
-                awdelay   inside {[wdelay[0] + 1 : wdelay[0] + max_skew]};
-            } else { // SKEW_RAND
-                awdelay   inside {[min_delay : max_delay]};
-                wdelay[0] inside {[min_delay : max_delay]};
-            }
-            foreach (wdelay[i]) {
-                if (i > 0) {
-                    wdelay[i] inside {[min_delay : max_delay]};
-                }
-            }
             bdelay inside {[min_delay : max_delay]};
         })
         begin
@@ -211,6 +189,29 @@ class mst_wr_base_seq extends uvm_sequence #(mst_wr_item);
                 cur_id = min_id;
             else
                 cur_id++;
+        end
+
+        if (skew_mode == SKEW_ALIGNED) begin
+            item.awdelay   = $urandom_range(max_delay, min_delay);
+            item.wdelay[0] = item.awdelay;
+        end
+        else if (skew_mode == SKEW_AW_FIRST) begin
+            item.awdelay   = $urandom_range(max_delay, min_delay);
+            item.wdelay[0] = $urandom_range(item.awdelay + max_skew, item.awdelay + 1);
+        end
+        else if (skew_mode == SKEW_W_FIRST) begin
+            item.wdelay[0] = $urandom_range(max_delay, min_delay);
+            item.awdelay   = $urandom_range(item.wdelay[0] + max_skew, item.wdelay[0] + 1);
+        end
+        else begin // SKEW_RAND
+            item.awdelay  = $urandom_range(max_delay, min_delay);
+            item.wdelay[0] = $urandom_range(max_delay, min_delay);
+        end
+
+        foreach (item.wdelay[i]) begin
+            if (i > 0) begin
+                item.wdelay[i] = $urandom_range(max_delay, min_delay);
+            end
         end
 
         if (data_mode == DATA_INCR) begin
