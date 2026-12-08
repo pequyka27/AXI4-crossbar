@@ -7,8 +7,8 @@ class mst_wr_mon extends uvm_monitor;
     uvm_analysis_port #(mst_wr_item) port;
 
     protected virtual axi_if vif;
-    xbar_cfg cfg;
-    int agent_id;
+    protected xbar_cfg cfg;
+    protected int agent_id;
 
     protected mst_wr_item aw_q [$];
     protected mst_wr_item w_q [$];
@@ -54,20 +54,21 @@ class mst_wr_mon extends uvm_monitor;
 
         do begin
             @(vif.mst_mon_cb);
-        end while (!(vif.mst_mon_cb.s_axi_awready && vif.mst_mon_cb.s_axi_awvalid));
+        end while (vif.mst_mon_cb.s_axi_awready !== 1'b1 ||
+                   vif.mst_mon_cb.s_axi_awvalid !== 1'b1);
 
         aw_item = mst_wr_item::type_id::create("aw_item");
 
-        aw_item.awid = vif.mst_mon_cb.s_axi_awid;
-        aw_item.awaddr = vif.mst_mon_cb.s_axi_awaddr;
-        aw_item.awlen = vif.mst_mon_cb.s_axi_awlen;
-        aw_item.awsize = vif.mst_mon_cb.s_axi_awsize;
+        aw_item.awid    = vif.mst_mon_cb.s_axi_awid;
+        aw_item.awaddr  = vif.mst_mon_cb.s_axi_awaddr;
+        aw_item.awlen   = vif.mst_mon_cb.s_axi_awlen;
+        aw_item.awsize  = vif.mst_mon_cb.s_axi_awsize;
         aw_item.awburst = vif.mst_mon_cb.s_axi_awburst;
         aw_item.awcache = vif.mst_mon_cb.s_axi_awcache;
-        aw_item.awprot = vif.mst_mon_cb.s_axi_awprot;
-        aw_item.awqos = vif.mst_mon_cb.s_axi_awqos;
-        aw_item.awuser = vif.mst_mon_cb.s_axi_awuser;
-        aw_item.awlock = vif.mst_mon_cb.s_axi_awlock;
+        aw_item.awprot  = vif.mst_mon_cb.s_axi_awprot;
+        aw_item.awqos   = vif.mst_mon_cb.s_axi_awqos;
+        aw_item.awuser  = vif.mst_mon_cb.s_axi_awuser;
+        aw_item.awlock  = vif.mst_mon_cb.s_axi_awlock;
 
         aw_q.push_back(aw_item);
         match_item();
@@ -88,9 +89,9 @@ class mst_wr_mon extends uvm_monitor;
                 wstrb_q.push_back(vif.mst_mon_cb.s_axi_wstrb);
                 wuser_q.push_back(vif.mst_mon_cb.s_axi_wuser);
             end
-        end while (!(vif.mst_mon_cb.s_axi_wlast &&
-                     vif.mst_mon_cb.s_axi_wready &&
-                     vif.mst_mon_cb.s_axi_wvalid));
+        end while (vif.mst_mon_cb.s_axi_wlast  !== 1'b1 ||
+                   vif.mst_mon_cb.s_axi_wready !== 1'b1 ||
+                   vif.mst_mon_cb.s_axi_wvalid !== 1'b1);
 
         w_item = mst_wr_item::type_id::create("w_item");
         w_item.wdata = new[wdata_q.size()];
@@ -113,7 +114,8 @@ class mst_wr_mon extends uvm_monitor;
 
         do begin
             @(vif.mst_mon_cb);
-        end while (!(vif.mst_mon_cb.s_axi_bvalid && vif.mst_mon_cb.s_axi_bready));
+        end while (vif.mst_mon_cb.s_axi_bvalid !== 1'b1 ||
+                   vif.mst_mon_cb.s_axi_bready !== 1'b1);
         bid = vif.mst_mon_cb.s_axi_bid;
 
         if (b_pending.exists(bid) && b_pending[bid].size() > 0) begin
@@ -122,7 +124,7 @@ class mst_wr_mon extends uvm_monitor;
                 b_pending.delete(bid);
             end
 
-            item.bid = bid;
+            item.bid   = bid;
             item.bresp = vif.mst_mon_cb.s_axi_bresp;
             item.buser = vif.mst_mon_cb.s_axi_buser;
 
@@ -138,7 +140,7 @@ class mst_wr_mon extends uvm_monitor;
         mst_wr_item w_item;
         if (aw_q.size() > 0 && w_q.size() > 0) begin
             aw_item = aw_q.pop_front();
-            w_item = w_q.pop_front();
+            w_item  = w_q.pop_front();
 
             if (w_item.wdata.size() != aw_item.awlen+1) begin
                 `uvm_error("MON", "burst length mismatch between aw and w item")

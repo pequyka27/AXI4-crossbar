@@ -1,5 +1,0 @@
-1. split if into 1 per agent on tb_top.
-2. xelab cannot solve constrain that has  dynamic array inside => take it outside and randomize using $urandom.
-3. slave write driver cannot capture its self-sent ready signals => change to inout signal in if.
-4. wait/event are only sensitive to arg => use while or use wait with counter instead of wait for non-arg functions (num(), size(), etc)
-5. dut receive x-value signal => always declare initial value for signals to be sent to vif.

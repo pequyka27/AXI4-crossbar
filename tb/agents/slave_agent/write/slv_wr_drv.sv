@@ -74,7 +74,8 @@ class slv_wr_drv extends uvm_driver #(slv_wr_item);
 
         do begin
             @(vif.slv_drv_cb);
-        end while (!(vif.slv_drv_cb.m_axi_awvalid && vif.slv_drv_cb.m_axi_awready));
+        end while (vif.slv_drv_cb.m_axi_awvalid !== 1'b1 ||
+                   vif.slv_drv_cb.m_axi_awready !== 1'b1);
         aw_item = slv_wr_item::type_id::create("aw_item");
 
         aw_item.awid     = vif.slv_drv_cb.m_axi_awid;
@@ -108,7 +109,10 @@ class slv_wr_drv extends uvm_driver #(slv_wr_item);
                 wstrb_q.push_back(vif.slv_drv_cb.m_axi_wstrb);
                 wuser_q.push_back(vif.slv_drv_cb.m_axi_wuser);
             end
-        end while (!(vif.slv_drv_cb.m_axi_wlast && vif.slv_drv_cb.m_axi_wvalid && vif.slv_drv_cb.m_axi_wready));
+        end while (vif.slv_drv_cb.m_axi_wlast  !== 1'b1 ||
+                   vif.slv_drv_cb.m_axi_wvalid !== 1'b1 || 
+                   vif.slv_drv_cb.m_axi_wready !== 1'b1);
+
         w_item = slv_wr_item::type_id::create("w_item");
         w_item.wdata = new[wdata_q.size()];
         w_item.wstrb = new[wstrb_q.size()];

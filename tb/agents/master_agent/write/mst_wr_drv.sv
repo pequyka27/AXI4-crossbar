@@ -94,7 +94,7 @@ class mst_wr_drv extends uvm_driver #(mst_wr_item);
         vif.mst_drv_cb.s_axi_awvalid <= 1'b1;
         do begin
             @(vif.mst_drv_cb);
-        end while (!(vif.mst_drv_cb.s_axi_awready));
+        end while (vif.mst_drv_cb.s_axi_awready !== 1'b1);
 
         if (aw_q.size() > 0 && aw_q[0].awdelay == 0) begin
             vif.mst_drv_cb.s_axi_awvalid <= 1'b1;
@@ -125,7 +125,7 @@ class mst_wr_drv extends uvm_driver #(mst_wr_item);
             vif.mst_drv_cb.s_axi_wvalid <= 1'b1;
             do begin
                 @(vif.mst_drv_cb);
-            end while (!(vif.mst_drv_cb.s_axi_wready));   
+            end while (vif.mst_drv_cb.s_axi_wready !== 1'b1);   
         end
 
         if (w_q.size() > 0 && w_q[0].wdelay[0] == 0) begin
@@ -151,7 +151,7 @@ class mst_wr_drv extends uvm_driver #(mst_wr_item);
 
         do begin
             @(vif.mst_drv_cb);
-        end while (!(vif.mst_drv_cb.s_axi_bvalid));  
+        end while (vif.mst_drv_cb.s_axi_bvalid !== 1'b1);  
         
         bid = vif.mst_drv_cb.s_axi_bid;
         if (b_pending.exists(bid)) begin
