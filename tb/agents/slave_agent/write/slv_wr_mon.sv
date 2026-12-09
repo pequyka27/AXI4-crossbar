@@ -125,9 +125,10 @@ class slv_wr_mon extends uvm_monitor;
             end
 
             item.bid   = bid;
-            item.bresp = vif.slv_mon_cb.m_axi_bresp;
-            item.buser = vif.slv_mon_cb.m_axi_buser;
+            item.bresp  = vif.slv_mon_cb.m_axi_bresp;
+            item.buser  = vif.slv_mon_cb.m_axi_buser;
 
+            item.slv_id = agent_id;
             port.write(item);
         end 
         else begin

@@ -12,7 +12,7 @@ class xbar_env extends uvm_env;
     xbar_vsqr vsqr;
 
     // rd_scoreboard rd_sb;
-    // wr_scoreboard wr_sb;
+    wr_scoreboard wr_sb;
 
     function new (string name = "xbar_env", uvm_component parent = null);
         super.new(name, parent);
@@ -40,7 +40,8 @@ class xbar_env extends uvm_env;
             uvm_config_db #(int)::set(this, agent_name, "agent_id", i);
         end
 
-        vsqr = xbar_vsqr::type_id::create("vsqr", this);
+        vsqr  = xbar_vsqr::type_id::create("vsqr", this);
+        wr_sb = wr_scoreboard::type_id::create("wr_sb", this);
     endfunction
 
     virtual function void connect_phase (uvm_phase phase);
@@ -53,11 +54,11 @@ class xbar_env extends uvm_env;
                 vsqr.wr_sqr[i] = mst[i].wr_sqr;
             end
             // mst[i].rd_out.connect(rd_sb.mst_in);
-            // mst[i].wr_out.connect(wr_sb.mst_in);
+            mst[i].wr_out.connect(wr_sb.mst_in);
         end
         for (int i = 0; i < M_COUNT; i++) begin
             // slv[i].rd_out.connect(rd_sb.slv_in);
-            // slv[i].wr_out.connect(wr_sb.slv_in);
+            slv[i].wr_out.connect(wr_sb.slv_in);
         end
     endfunction
 

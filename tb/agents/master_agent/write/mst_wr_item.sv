@@ -4,6 +4,7 @@
 class mst_wr_item extends uvm_sequence_item;
     `uvm_object_utils(mst_wr_item)
 
+    int unsigned                         mst_id;
     //AW channel
     rand logic        [  S_ID_WIDTH-1:0] awid;
     rand logic        [  ADDR_WIDTH-1:0] awaddr;

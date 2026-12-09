@@ -12,13 +12,12 @@ package xbar_env_pkg;
 
     `include "xbar_vsqr.sv"
 
-    // `include "rd_predictor.sv"
-    // `include "wr_predictor.sv"
+    `include "wr_sb/wr_predictor.sv"
+    `include "wr_sb/wr_comparator.sv"
+    `include "wr_sb/wr_scoreboard.sv"
 
     // `include "rd_comparator.sv"
     // `include "wr_comparator.sv"
-
-    // `include "rd_scoreboard.sv"
     // `include "wr_scoreboard.sv"
 
     `include "xbar_env.sv"

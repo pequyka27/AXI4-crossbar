@@ -125,9 +125,10 @@ class mst_wr_mon extends uvm_monitor;
             end
 
             item.bid   = bid;
-            item.bresp = vif.mst_mon_cb.s_axi_bresp;
-            item.buser = vif.mst_mon_cb.s_axi_buser;
+            item.bresp  = vif.mst_mon_cb.s_axi_bresp;
+            item.buser  = vif.mst_mon_cb.s_axi_buser;
 
+            item.mst_id = agent_id;
             port.write(item);
         end 
         else begin
