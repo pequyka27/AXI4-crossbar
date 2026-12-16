@@ -10,6 +10,8 @@ class wr_scoreboard extends uvm_scoreboard;
     wr_predictor  predictor;
     wr_comparator comparator;
 
+    int unsigned slv_match_cnt, mst_match_cnt, slv_err_cnt, mst_err_cnt;
+
     function new (string name = "wr_scoreboard", uvm_component parent = null);
         super.new(name, parent);
     endfunction
@@ -37,14 +39,34 @@ class wr_scoreboard extends uvm_scoreboard;
         predictor.exp_slv.connect(comparator.exp_slv.analysis_export);
     endfunction
 
-    virtual function void check_phase (uvm_phase phase);
-        super.check_phase(phase);
-    endfunction
-
-    virtual function void report_phase (uvm_phase phase);
+     virtual function void report_phase (uvm_phase phase);
         super.report_phase(phase);
 
-        `uvm_info("TEST", "Reached report phase", UVM_MEDIUM)
+        slv_match_cnt = comparator.slv_match_cnt;
+        slv_err_cnt   = comparator.slv_err_cnt;
+        mst_match_cnt = comparator.mst_match_cnt;
+        mst_err_cnt   = comparator.mst_err_cnt;
+
+        `uvm_info("SCOREBOARD", "==================================================", UVM_NONE)
+        `uvm_info("SCOREBOARD", "             SCOREBOARD WRITE REPORT              ", UVM_NONE)
+        `uvm_info("SCOREBOARD", "==================================================", UVM_NONE)
+        `uvm_info("SCOREBOARD", $sformatf("    TOTAL MATCH     : %0d", slv_match_cnt+mst_match_cnt), UVM_NONE)
+        `uvm_info("SCOREBOARD", $sformatf("    TOTAL ERROR     : %0d", slv_err_cnt+mst_err_cnt), UVM_NONE)
+        `uvm_info("SCOREBOARD", $sformatf("     SLV MATCH      : %0d", slv_match_cnt), UVM_NONE)
+        `uvm_info("SCOREBOARD", $sformatf("     SLV ERROR      : %0d", slv_err_cnt), UVM_NONE)
+        `uvm_info("SCOREBOARD", $sformatf("     MST MATCH      : %0d", mst_match_cnt), UVM_NONE)
+        `uvm_info("SCOREBOARD", $sformatf("     MST ERROR      : %0d", mst_err_cnt), UVM_NONE)
+        `uvm_info("SCOREBOARD", "--------------------------------------------------", UVM_NONE)
+        if (comparator.slv_err_cnt == 0 &&
+              comparator.mst_err_cnt == 0 && 
+              comparator.is_leftover === 1'b0)
+            begin
+                `uvm_info("SCOREBOARD", "  >>> STATUS: [TEST PASSED] ALL DATA MATCHED! <<< ", UVM_NONE)
+            end 
+        else begin
+            `uvm_error("SCOREBOARD", "  >>> STATUS: [TEST FAILED] SIMULATION HAS ERRORS! <<<")
+        end
+        `uvm_info("SCOREBOARD", "==================================================", UVM_NONE)
     endfunction
 
 endclass
