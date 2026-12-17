@@ -50,6 +50,11 @@ class mst_wr_item extends uvm_sequence_item;
     constraint c_valid_burst {
         awburst != 2'b11;
     }
+
+    constraint c_valid_cache {
+        if (!awcache[1]) awcache[3:2] == 2'b00;
+    }
+
     constraint c_default_delay {
         soft awdelay inside {[0:10]};
         foreach (wdelay[i]) soft wdelay[i] inside {[0:10]};

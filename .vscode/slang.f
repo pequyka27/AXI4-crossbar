@@ -20,6 +20,7 @@
 E:/Altera/questa_fse/verilog_src/uvm-1.2/src/uvm_pkg.sv
 tb/config/xbar_config_pkg.sv
 tb/if/axi_if.sv
+tb/if/axi4_sva.sv
 tb/agents/master_agent/mst_agent_pkg.sv
 tb/agents/slave_agent/slv_agent_pkg.sv
 tb/env/xbar_env_pkg.sv
