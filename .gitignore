@@ -1,6 +1,7 @@
 /docs
 
 sim/xsim.dir/
+sim/xsim.covdb/
 sim/*.log
 sim/*.jou
 sim/*.pb
